@@ -5,6 +5,7 @@ import javax.swing.*;
 public class Display extends JFrame implements ActionListener{
     MenuScreen menuScreen = new MenuScreen(this);
     EntreesScreen entreesScreen = new EntreesScreen(this);
+    MainsScreen mainsScreen = new MainsScreen(this);
 
     public final int MENU = 0;
     public final int ENTREES = 1;
@@ -29,10 +30,12 @@ public class Display extends JFrame implements ActionListener{
 
         gbc.gridy = 0;
         mainPanel.add(truckImage, gbc);
+
         gbc.gridy = 1;
         changeScreen(MENU);
         mainPanel.add(menuScreen, gbc);
         mainPanel.add(entreesScreen, gbc);
+        mainPanel.add(mainsScreen, gbc);
 
 
         setBounds(0, 0, 1000, 800);
@@ -48,10 +51,12 @@ public class Display extends JFrame implements ActionListener{
     public void changeScreen(int screen){
         menuScreen.setVisible(false);
         entreesScreen.setVisible(false);
+        mainsScreen.setVisible(false);
         
         switch(screen){
             case MENU -> menuScreen.setVisible(true);
             case ENTREES -> entreesScreen.setVisible(true);
+            case MAINS -> mainsScreen.setVisible(true);
         }
     }
 }
@@ -111,7 +116,7 @@ class MenuScreen extends JPanel implements ActionListener{
             display.changeScreen(display.ENTREES);
         }
         else if(e.getSource() == mains){
-
+            display.changeScreen(display.MAINS);
         }
         else if(e.getSource() == desserts){
 
@@ -122,28 +127,51 @@ class MenuScreen extends JPanel implements ActionListener{
     }
 }
 
-class EntreesScreen extends JPanel implements ActionListener{
+class EntreesScreen extends JPanel implements ActionListener, FoodScreen{
     Display display;
 
-    JPanel foodItems = new JPanel(new GridLayout(4,2));
     JButton fries = new JButton("Fries");
-
-    JPanel returnMenuPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
-    JButton returnToMenu = new JButton("Return to Menu");
-
-
+    JButton nachos = new JButton("Nachos");
+    JButton mcDonalds = new JButton("McDonald's");
+    
     public EntreesScreen(Display d){
         display = d;
         setLayout(new BorderLayout());
 
-        fries.addActionListener(this);
+    //Adds food options
         foodItems.add(fries);
-        add(foodItems, BorderLayout.CENTER);
+        foodItems.add(nachos);
+        foodItems.add(mcDonalds);
 
+        fries.addActionListener(this);
+        nachos.addActionListener(this);
+        mcDonalds.addActionListener(this);
+
+        add(foodItems, BorderLayout.CENTER);
+    //Return to Menu button
         returnToMenu.addActionListener(this);
         returnMenuPanel.add(returnToMenu);
         add(returnMenuPanel, BorderLayout.SOUTH);
     }
+
+//    public void addReturnMenu(){
+//        returnToMenu.addActionListener(this);
+//        returnMenuPanel.add(returnToMenu);
+//        add(returnMenuPanel, BorderLayout.SOUTH);
+//    }
+//
+//    @Override
+//    public void addFoodOptions(){
+//        foodItems.add(fries);
+//        foodItems.add(nachos);
+//        foodItems.add(mcDonalds);
+//
+//        fries.addActionListener(this);
+//        nachos.addActionListener(this);
+//        mcDonalds.addActionListener(this);
+//
+//        add(foodItems, BorderLayout.CENTER);
+//    }
 
     @Override
     public void actionPerformed(ActionEvent e){
@@ -151,6 +179,60 @@ class EntreesScreen extends JPanel implements ActionListener{
 
         }
 
+        if(e.getSource() == returnToMenu){
+            display.changeScreen(display.MENU);
+        }
+    }
+}
+
+class MainsScreen extends JPanel implements ActionListener, FoodScreen{
+    Display display;
+
+    JButton pizza = new JButton("Pizza");
+    JButton burger = new JButton("Burger");
+    JButton spaghetti = new JButton("Spaghetti");
+    
+    public MainsScreen(Display d){
+        display = d;
+        setLayout(new BorderLayout());
+
+        foodItems.add(pizza);
+        foodItems.add(burger);
+        foodItems.add(spaghetti);
+
+        pizza.addActionListener(this);
+        burger.addActionListener(this);
+        spaghetti.addActionListener(this);
+
+        add(foodItems, BorderLayout.CENTER);
+    //returnToMenu
+        returnToMenu.addActionListener(this);
+        returnMenuPanel.add(returnToMenu);
+        add(returnMenuPanel, BorderLayout.SOUTH);
+    }
+
+    public void addReturnMenu(){
+        returnToMenu.addActionListener(this);
+        returnMenuPanel.add(returnToMenu);
+        add(returnMenuPanel, BorderLayout.SOUTH);
+    }
+
+//    @Override
+//    public void addFoodOptions(){
+//        foodItems.add(pizza);
+//        foodItems.add(burger);
+//        foodItems.add(spaghetti);
+//
+//        pizza.addActionListener(this);
+//        burger.addActionListener(this);
+//        spaghetti.addActionListener(this);
+//
+//        add(foodItems, BorderLayout.CENTER);
+//    }
+
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
         if(e.getSource() == returnToMenu){
             display.changeScreen(display.MENU);
         }
