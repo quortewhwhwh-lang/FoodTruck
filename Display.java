@@ -25,6 +25,7 @@ public class Display extends JFrame implements ActionListener{
         setLayout(new BorderLayout());
         receiptPanel = new JPanel(new GridLayout(0, 1));
         add(receiptPanel, BorderLayout.WEST);
+
         mainPanel = new JPanel(new GridBagLayout());
         add(mainPanel, BorderLayout.EAST);
 
@@ -41,6 +42,18 @@ public class Display extends JFrame implements ActionListener{
         setBounds(0, 0, 1000, 800);
         setVisible(true);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
+    }
+
+    public void addOrder(String name, int amount, double price){
+        JPanel orderPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 0));
+
+        orderPanel.add(new JLabel(name));
+        orderPanel.add(new JLabel("x" + amount));
+        orderPanel.add(new JLabel("$" + price));
+
+        receiptPanel.add(orderPanel);
+        repaint();
+        revalidate();
     }
 
     @Override
@@ -123,118 +136,6 @@ class MenuScreen extends JPanel implements ActionListener{
         }
         else if(e.getSource() == drinks){
 
-        }
-    }
-}
-
-class EntreesScreen extends JPanel implements ActionListener, FoodScreen{
-    Display display;
-
-    JButton fries = new JButton("Fries");
-    JButton nachos = new JButton("Nachos");
-    JButton mcDonalds = new JButton("McDonald's");
-    
-    public EntreesScreen(Display d){
-        display = d;
-        setLayout(new BorderLayout());
-
-    //Adds food options
-        foodItems.add(fries);
-        foodItems.add(nachos);
-        foodItems.add(mcDonalds);
-
-        fries.addActionListener(this);
-        nachos.addActionListener(this);
-        mcDonalds.addActionListener(this);
-
-        add(foodItems, BorderLayout.CENTER);
-    //Return to Menu button
-        returnToMenu.addActionListener(this);
-        returnMenuPanel.add(returnToMenu);
-        add(returnMenuPanel, BorderLayout.SOUTH);
-    }
-
-//    public void addReturnMenu(){
-//        returnToMenu.addActionListener(this);
-//        returnMenuPanel.add(returnToMenu);
-//        add(returnMenuPanel, BorderLayout.SOUTH);
-//    }
-//
-//    @Override
-//    public void addFoodOptions(){
-//        foodItems.add(fries);
-//        foodItems.add(nachos);
-//        foodItems.add(mcDonalds);
-//
-//        fries.addActionListener(this);
-//        nachos.addActionListener(this);
-//        mcDonalds.addActionListener(this);
-//
-//        add(foodItems, BorderLayout.CENTER);
-//    }
-
-    @Override
-    public void actionPerformed(ActionEvent e){
-        if(e.getSource() == fries){
-
-        }
-
-        if(e.getSource() == returnToMenu){
-            display.changeScreen(display.MENU);
-        }
-    }
-}
-
-class MainsScreen extends JPanel implements ActionListener, FoodScreen{
-    Display display;
-
-    JButton pizza = new JButton("Pizza");
-    JButton burger = new JButton("Burger");
-    JButton spaghetti = new JButton("Spaghetti");
-    
-    public MainsScreen(Display d){
-        display = d;
-        setLayout(new BorderLayout());
-
-        foodItems.add(pizza);
-        foodItems.add(burger);
-        foodItems.add(spaghetti);
-
-        pizza.addActionListener(this);
-        burger.addActionListener(this);
-        spaghetti.addActionListener(this);
-
-        add(foodItems, BorderLayout.CENTER);
-    //returnToMenu
-        returnToMenu.addActionListener(this);
-        returnMenuPanel.add(returnToMenu);
-        add(returnMenuPanel, BorderLayout.SOUTH);
-    }
-
-    public void addReturnMenu(){
-        returnToMenu.addActionListener(this);
-        returnMenuPanel.add(returnToMenu);
-        add(returnMenuPanel, BorderLayout.SOUTH);
-    }
-
-//    @Override
-//    public void addFoodOptions(){
-//        foodItems.add(pizza);
-//        foodItems.add(burger);
-//        foodItems.add(spaghetti);
-//
-//        pizza.addActionListener(this);
-//        burger.addActionListener(this);
-//        spaghetti.addActionListener(this);
-//
-//        add(foodItems, BorderLayout.CENTER);
-//    }
-
-
-    @Override
-    public void actionPerformed(ActionEvent e) {
-        if(e.getSource() == returnToMenu){
-            display.changeScreen(display.MENU);
         }
     }
 }
