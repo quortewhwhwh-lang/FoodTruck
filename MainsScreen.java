@@ -9,11 +9,20 @@ public class MainsScreen extends JPanel implements ActionListener{
 
     JPanel foodsPanel = new JPanel(new GridLayout(0,3));
 
-    String[] foodItems = {"Pizza", "Burger", "Spaghetti"};
+    final String[] foodItems = {"Pizza", "Burger", "Spaghetti"};
     JButton foodButton;
+    final double[] foodprices = {9.99, 8.99, 12.99};
 
+    //Return to Menu
     JPanel returnMenuPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
     JButton returnToMenu = new JButton("Return to Menu");
+
+    //Selects the amount of food items
+    JLabel amountText = new JLabel("Amount: ");;
+
+    SpinnerNumberModel model = new SpinnerNumberModel(1, 1, 10, 1);
+    JSpinner numberPicker = new JSpinner(model);
+    int foodAmount;
     
     public MainsScreen(Display d){
         display = d;
@@ -29,6 +38,9 @@ public class MainsScreen extends JPanel implements ActionListener{
     //Return to Menu button
         returnToMenu.addActionListener(this);
         returnMenuPanel.add(returnToMenu);
+
+        returnMenuPanel.add(amountText);
+        returnMenuPanel.add(numberPicker);
         add(returnMenuPanel, BorderLayout.SOUTH);
     }
 
@@ -37,7 +49,14 @@ public class MainsScreen extends JPanel implements ActionListener{
         if (e.getSource() instanceof JButton) {
             String foodName = ((JButton)e.getSource()).getText();
             if(!foodName.equals("Return to Menu")){
-                mains = new Mains(foodName, 1, 6.99);
+                double price = 0;
+                switch(foodName){
+                    case "Pizza" -> price = foodprices[0];
+                    case "Burger" -> price = foodprices[1];
+                    case "Spaghetti" -> price = foodprices[2];
+                }
+                foodAmount = ((Number)numberPicker.getValue()).intValue();
+                mains = new Mains(foodName, foodAmount, price);
                 display.addOrder(mains.getFoodName(), mains.getAmount(), mains.getPrice());
             }
         }

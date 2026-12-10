@@ -2,10 +2,12 @@ import java.awt.*;
 import java.awt.event.*;
 import javax.swing.*;
 
-public class Display extends JFrame implements ActionListener{
+public class Display extends JFrame{
     MenuScreen menuScreen = new MenuScreen(this);
     EntreesScreen entreesScreen = new EntreesScreen(this);
     MainsScreen mainsScreen = new MainsScreen(this);
+//    DessertsScreen dessertsScreen = new DessertsScreen(this);
+    DrinksScreen drinksScreen = new DrinksScreen(this);
 
     public final int MENU = 0;
     public final int ENTREES = 1;
@@ -16,6 +18,7 @@ public class Display extends JFrame implements ActionListener{
     GridBagConstraints gbc = new GridBagConstraints();
     //Left Screen;
     JPanel receiptPanel;
+    JLabel receiptTitle = new JLabel("YOUR ORDER");
     //Right Screen;
     JPanel mainPanel;
     GameImage truckImage = new GameImage("foodtruck.png", 3000/4, 1300/4);
@@ -26,6 +29,9 @@ public class Display extends JFrame implements ActionListener{
         receiptPanel = new JPanel(new GridLayout(0, 1));
         add(receiptPanel, BorderLayout.WEST);
 
+        receiptTitle.setFont(new Font("Monospaced", Font.BOLD, 30));
+        receiptPanel.add(receiptTitle);
+    //mainPanel
         mainPanel = new JPanel(new GridBagLayout());
         add(mainPanel, BorderLayout.EAST);
 
@@ -37,6 +43,8 @@ public class Display extends JFrame implements ActionListener{
         mainPanel.add(menuScreen, gbc);
         mainPanel.add(entreesScreen, gbc);
         mainPanel.add(mainsScreen, gbc);
+//        mainPanel.add(dessertsScreen, gbc);
+        mainPanel.add(drinksScreen, gbc);
 
 
         setBounds(0, 0, 1000, 800);
@@ -49,27 +57,27 @@ public class Display extends JFrame implements ActionListener{
 
         orderPanel.add(new JLabel(name));
         orderPanel.add(new JLabel("x" + amount));
-        orderPanel.add(new JLabel("$" + price));
+        orderPanel.add(new JLabel("$" + String.format("%.2f", price)));
 
         receiptPanel.add(orderPanel);
         repaint();
         revalidate();
     }
 
-    @Override
-    public void actionPerformed(ActionEvent e){
-        
-    }
-
     public void changeScreen(int screen){
         menuScreen.setVisible(false);
         entreesScreen.setVisible(false);
         mainsScreen.setVisible(false);
+//        dessertsScreen.setVisible(false);
+        drinksScreen.setVisible(false);
         
         switch(screen){
             case MENU -> menuScreen.setVisible(true);
             case ENTREES -> entreesScreen.setVisible(true);
             case MAINS -> mainsScreen.setVisible(true);
+//            case DESSERTS -> dessertsScreen.setVisible(false);
+            case DRINKS -> drinksScreen.setVisible(true);
+
         }
     }
 }
@@ -132,10 +140,10 @@ class MenuScreen extends JPanel implements ActionListener{
             display.changeScreen(display.MAINS);
         }
         else if(e.getSource() == desserts){
-
+            display.changeScreen(display.DESSERTS);
         }
         else if(e.getSource() == drinks){
-
+            display.changeScreen(display.DRINKS);
         }
     }
 }

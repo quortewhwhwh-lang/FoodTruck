@@ -1,13 +1,11 @@
 package foods;
-public class Desserts {
+public class Desserts extends FoodItem{
 
-    private final String foodName;
-    private final double price;
-    private int amount;
+    //Add toppings or sauce
+
+    //Add seperate picker for the said topping in Dessert Screen
 
     public Desserts(String n, int a, double p){
-        foodName = n;
-        amount = a;
-        price = p;
+        super(n, a, p);
     }
 }
