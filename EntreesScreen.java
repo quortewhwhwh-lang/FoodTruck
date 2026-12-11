@@ -50,8 +50,8 @@ public class EntreesScreen extends JPanel implements ActionListener{
 
                 for(Entrees entree: entreeItems){
                     if(entree.getFoodName().equals(foodName)){
-                        entree.setAmount(foodAmount);
-                        display.addOrder(entree.getFoodName(), entree.getAmount(), entree.getPrice());
+                        entree.changeAmount(foodAmount);
+//                        display.updateOrder(entree.getFoodName(), entree.getAmount(), entree.getPrice());
                     }
                 }
             }

@@ -1,3 +1,6 @@
+import foods.FoodItem;
+import foods.Mains;
+
 import java.awt.*;
 import javax.swing.*;
 
@@ -7,6 +10,10 @@ public class Display extends JFrame{
     MainsScreen mainsScreen = new MainsScreen(this);
     DessertsScreen dessertsScreen = new DessertsScreen(this);
     DrinksScreen drinksScreen = new DrinksScreen(this);
+
+    FoodItem[] yourOrder = new FoodItem[10];
+
+    Mains[] mainItems = Main.getMains();
 
     public final int MENU = 0;
     public final int ENTREES = 1;
@@ -51,12 +58,20 @@ public class Display extends JFrame{
         setDefaultCloseOperation(EXIT_ON_CLOSE);
     }
 
-    public void addOrder(String name, int amount, double price){
+    public void updateOrder(String name){
         JPanel orderPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 0));
 
-        orderPanel.add(new JLabel(name));
-        orderPanel.add(new JLabel("x" + amount));
-        orderPanel.add(new JLabel("$" + String.format("%.2f", price)));
+        int index = 0;
+        for(Mains main: mainItems){
+            if(main.getFoodName().equals(name)){
+                orderPanel.add(new JLabel(name));
+                orderPanel.add(new JLabel("x" + main.getAmount()));
+                orderPanel.add(new JLabel("$" + String.format("%.2f", main.getPrice())));
+                yourOrder[index] = main;
+            }
+        }
+
+
 
         receiptPanel.add(orderPanel);
         repaint();
