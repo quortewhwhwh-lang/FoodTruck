@@ -5,14 +5,17 @@ public class FoodItem{
     private final double price;
     private int amount;
 
-    public FoodItem(String n, int a, double p){
+    public FoodItem(String n, double p){
         foodName = n;
-        amount = a;
         price = p;
     }
 
     public String getFoodName(){
         return foodName;
+    }
+
+    public void setAmount(int a){
+        amount = a;
     }
 
     public int getAmount(){

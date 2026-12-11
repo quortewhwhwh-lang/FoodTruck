@@ -5,7 +5,7 @@ public class Desserts extends FoodItem{
 
     //Add seperate picker for the said topping in Dessert Screen
 
-    public Desserts(String n, int a, double p){
-        super(n, a, p);
+    public Desserts(String name, double price){
+        super(name, price);
     }
 }

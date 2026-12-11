@@ -1,18 +1,14 @@
-import foods.Mains;
-
+import foods.*;
 import java.awt.*;
 import java.awt.event.*;
 import javax.swing.*;
 
 public class EntreesScreen extends JPanel implements ActionListener{
     Display display;
-    Mains mains;
 
     JPanel foodsPanel = new JPanel(new GridLayout(0,3));
-
-    final String[] foodItems = {"Fries", "Nachos", "McDonald's"};
     JButton foodButton;
-    final double[] foodPrices = {3.59, 7.39, 20.99};
+    Entrees[] entreeItems = Main.getEntrees();
 
     JPanel returnMenuPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
     JButton returnToMenu = new JButton("Return to Menu");
@@ -29,8 +25,8 @@ public class EntreesScreen extends JPanel implements ActionListener{
         setLayout(new BorderLayout());
 
     //Adds food options
-        for(String element: foodItems){
-            foodButton = new JButton(element);
+        for(Entrees entree: entreeItems){
+            foodButton = new JButton(entree.getFoodName());
             foodButton.addActionListener(this);
             foodsPanel.add(foodButton);
         }
@@ -50,15 +46,14 @@ public class EntreesScreen extends JPanel implements ActionListener{
         if (e.getSource() instanceof JButton) {
             String foodName = ((JButton)e.getSource()).getText();
             if(!foodName.equals("Return to Menu")){
-                double price = 0;
-                switch(foodName){
-                    case "Fries" -> price = foodPrices[0];
-                    case "Nachos" -> price = foodPrices[1];
-                    case "McDonald's" -> price = foodPrices[2];
-                }
                 foodAmount = ((Number)numberPicker.getValue()).intValue();
-                mains = new Mains(foodName, foodAmount, price);
-                display.addOrder(mains.getFoodName(), mains.getAmount(), mains.getPrice());
+
+                for(Entrees entree: entreeItems){
+                    if(entree.getFoodName().equals(foodName)){
+                        entree.setAmount(foodAmount);
+                        display.addOrder(entree.getFoodName(), entree.getAmount(), entree.getPrice());
+                    }
+                }
             }
         }
 

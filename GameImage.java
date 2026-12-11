@@ -1,5 +1,5 @@
-import javax.swing.*;
 import java.awt.*;
+import javax.swing.*;
 
 class GameImage extends JPanel{
     //extends JPanel make GameImage act like a JPanel (GameImage IS-A JPanel)

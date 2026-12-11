@@ -1,17 +1,15 @@
-import foods.Mains;
+import foods.*;
 import java.awt.*;
 import java.awt.event.*;
 import javax.swing.*;
 
+
 public class MainsScreen extends JPanel implements ActionListener{
     Display display;
-    Mains mains;
 
     JPanel foodsPanel = new JPanel(new GridLayout(0,3));
-
-    final String[] foodItems = {"Pizza", "Burger", "Spaghetti"};
     JButton foodButton;
-    final double[] foodprices = {9.99, 8.99, 12.99};
+    Mains[] mainItems = Main.getMains();
 
     //Return to Menu
     JPanel returnMenuPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
@@ -28,8 +26,8 @@ public class MainsScreen extends JPanel implements ActionListener{
         display = d;
         setLayout(new BorderLayout());
 
-        for(String element: foodItems){
-            foodButton = new JButton(element);
+        for(Mains main: mainItems){
+            foodButton = new JButton(main.getFoodName());
             foodButton.addActionListener(this);
             foodsPanel.add(foodButton);
         }
@@ -49,15 +47,14 @@ public class MainsScreen extends JPanel implements ActionListener{
         if (e.getSource() instanceof JButton) {
             String foodName = ((JButton)e.getSource()).getText();
             if(!foodName.equals("Return to Menu")){
-                double price = 0;
-                switch(foodName){
-                    case "Pizza" -> price = foodprices[0];
-                    case "Burger" -> price = foodprices[1];
-                    case "Spaghetti" -> price = foodprices[2];
-                }
                 foodAmount = ((Number)numberPicker.getValue()).intValue();
-                mains = new Mains(foodName, foodAmount, price);
-                display.addOrder(mains.getFoodName(), mains.getAmount(), mains.getPrice());
+
+                for(Mains mainItem: mainItems){
+                    if(mainItem.getFoodName().equals(foodName)){
+                        mainItem.setAmount(foodAmount);
+                        display.addOrder(mainItem.getFoodName(), mainItem.getAmount(), mainItem.getPrice());
+                    }
+                }
             }
         }
 
