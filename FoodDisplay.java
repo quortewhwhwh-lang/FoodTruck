@@ -1,12 +1,16 @@
 import foods.*;
 import java.awt.*;
 import java.awt.event.*;
+import java.util.Arrays;
 import javax.swing.*;
 
 public class FoodDisplay extends JPanel implements ActionListener{
+    //Instance Var.
     Display display;
-    private final String displayTitle;
+    String displayTitle;
     FoodItem[] foods;
+
+    GridBagConstraints gbc = new GridBagConstraints();
 
     //Title: Mains, Entrees, Desserts, Drinks
     JLabel title = new JLabel();
@@ -14,28 +18,32 @@ public class FoodDisplay extends JPanel implements ActionListener{
     //Food options
     JPanel foodsPanel = new JPanel(new GridLayout(0,3));
     JButton foodButton;
-    Orders order;
-
-    //Return to Menu (Redirect to MenuDisplay class)
-    JPanel returnMenuPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
-    JButton returnToMenu = new JButton("Return to Menu");
+    Orders newOrder;
+    private static Orders[] UsersOrders = new Orders[Main.getfoodTotalAmount()];
 
     //Selects the amount of food items
+    JPanel selectAmount = new JPanel(new FlowLayout(FlowLayout.RIGHT));
     JLabel amountText = new JLabel("Amount: ");
 
-    SpinnerNumberModel model = new SpinnerNumberModel(1, 1, 10, 1);
+    SpinnerNumberModel model = new SpinnerNumberModel(1, 0, 10, 1);
     JSpinner numberPicker = new JSpinner(model);
-    int foodAmount;
+
+    JLabel info = new JLabel("To REMOVE an order, set 'Amount' to 0");
+
+    //Return to Menu (Redirect to MenuDisplay class)
+    JButton returnToMenu = new JButton("Return to Menu");
 
     public FoodDisplay(Display d, String t, FoodItem[] f){
         display = d;
         displayTitle = t;
         foods = f;
-        setLayout(new BorderLayout());
+        setLayout(new GridBagLayout());
 
         title.setText(displayTitle);
         title.setFont(new Font("Monospaced", Font.BOLD, 30));
-        add(title, BorderLayout.NORTH);
+        gbc.gridy = 0;
+        gbc.anchor = GridBagConstraints.LINE_START;
+        add(title, gbc);
 
         //Foods Buttons
         for(FoodItem food: foods){
@@ -43,46 +51,78 @@ public class FoodDisplay extends JPanel implements ActionListener{
             foodButton.addActionListener(this);
             foodsPanel.add(foodButton);
         }
-        add(foodsPanel, BorderLayout.CENTER);
+        gbc.gridy = 1;
+        add(foodsPanel, gbc);
+
+        //Select food amount
+        gbc.gridy = 2;
+        add(selectAmount, gbc);
+        selectAmount.add(amountText);
+        selectAmount.add(numberPicker);
+        info.setFont(new Font("Monospaced", Font.ITALIC, 15));
+        selectAmount.add(info);
 
         //Return to Menu button
         returnToMenu.addActionListener(this);
-        returnMenuPanel.add(returnToMenu);
+        gbc.gridy = 3;
+        add(returnToMenu, gbc);
+    }
 
-        returnMenuPanel.add(amountText);
-        returnMenuPanel.add(numberPicker);
-        add(returnMenuPanel, BorderLayout.SOUTH);
+    public void clearUsersOrders(){
+        Arrays.fill(UsersOrders, null);
     }
 
     @Override
     public void actionPerformed(ActionEvent e){
-        //When a user presses any button
         if(e.getSource() == returnToMenu){
-            display.changeScreen(display.MENU);
+            display.changeDisplay(display.MENU);
         }
+        //When a user presses a food button
         else if(e.getSource() instanceof JButton){
+            //gets JButton name
             String foodName = ((JButton)e.getSource()).getText();
-            foodAmount = ((Number)numberPicker.getValue()).intValue();
+            //gets food amount
+            int foodAmount = ((Number)numberPicker.getValue()).intValue();
+            //default
+            FoodItem newFoodItem = foods[0];
 
-            Orders[] orders = display.getFoodOrders();
-            for(Orders order: orders){
-                if(order.getFoodName().equals(foodName)){
-                    order.showOrder();
-                    order.UpdateAmount(foodAmount);
+            //Finds the exact food the user wants
+            for(FoodItem food: foods){
+                if(food.getFoodName().equals(foodName)){
+                   newFoodItem = food;
+                   break;
                 }
             }
 
-            // for(FoodItem food: foods){
-            //     if(food.getFoodName().equals(foodName)){
-            //         //Add order
-            //         order = new Orders(food);
+            //Add or update the order
+            for(int i = 0; i < UsersOrders.length; i++){
+                if(UsersOrders[i] != null){
+                    //Checks if the order is already on display
+                    Orders userOrder = UsersOrders[i];
+                    if(newFoodItem.getFoodName().equals(userOrder.getFoodName())){
+                        if(foodAmount == 0){
+                            display.removeOrder(userOrder);
+                            UsersOrders[i] = null;
+                        } else {
+                            FoodItem userOrderFoodItem = userOrder.getFoodItem();
+                            userOrderFoodItem.setAmount(foodAmount);
+                            userOrder.updateOrder(userOrderFoodItem.getAmount(), userOrderFoodItem.getPrice());
+                        }
+                        break;
+                    }
+                } else {
+                    if(foodAmount != 0){
+                        newOrder = new Orders(newFoodItem);
 
-            //         food.changeAmount(foodAmount);
-            //         display.updateOrder(food.getFoodName());
-            //     }
-            // }
+                        newFoodItem.setAmount(foodAmount);
+                        newOrder.updateOrder(newFoodItem.getAmount(), newFoodItem.getPrice());
 
-            
+                        display.addOrder(newOrder);
+                        UsersOrders[i] = newOrder;
+                        break;
+                    }
+                }
+            }
         }
     }  
 }

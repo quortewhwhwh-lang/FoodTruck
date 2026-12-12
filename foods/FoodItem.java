@@ -14,8 +14,8 @@ public class FoodItem{
         return foodName;
     }
 
-    public void changeAmount(int a){
-        amount += a;
+    public void setAmount(int a){
+        amount = a;
     }
 
     public int getAmount(){

@@ -50,20 +50,20 @@ public class MenuDisplay extends JPanel implements ActionListener{
     @Override
     public void actionPerformed(ActionEvent e){
         if(e.getSource() == confrim){
-            display.showReceipt();
+            display.orderConfirmed();
         }
 
         if(e.getSource() == entrees){
-            display.changeScreen(display.ENTREES);
+            display.changeDisplay(display.ENTREES);
         }
         else if(e.getSource() == mains){
-            display.changeScreen(display.MAINS);
+            display.changeDisplay(display.MAINS);
         }
         else if(e.getSource() == desserts){
-            display.changeScreen(display.DESSERTS);
+            display.changeDisplay(display.DESSERTS);
         }
         else if(e.getSource() == drinks){
-            display.changeScreen(display.DRINKS);
+            display.changeDisplay(display.DRINKS);
         }
     }
 }

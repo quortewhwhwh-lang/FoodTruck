@@ -4,7 +4,7 @@ import javax.swing.*;
 
 public class Orders extends JPanel{
     //Handles the each order Item
-    //This is used in display to create each order.
+    //This is used in display to create each order
     private FoodItem food;
     private String name;
     private int amount;
@@ -13,8 +13,6 @@ public class Orders extends JPanel{
     public JLabel foodName = new JLabel();
     public JLabel foodAmount = new JLabel();
     public JLabel foodPrice = new JLabel();
-
-
 
     public Orders(FoodItem f){
         food = f;
@@ -27,30 +25,32 @@ public class Orders extends JPanel{
         foodName.setText(name);
         foodAmount.setText("x" + amount);
         foodPrice.setText("$" + String.format("%.2f", price));
+
+        Font font = new Font("Monospaced", Font.BOLD, 24);
+        foodName.setFont(font);
+        foodAmount.setFont(font);
+        foodPrice.setFont(font);
         
         add(foodName);
         add(foodAmount);
         add(foodPrice);
 
-        setVisible(false);
+        setVisible(true);
     }
 
-    // public FoodItem getFoodItem(){
-    //     return food;
-    // }
+    public FoodItem getFoodItem(){
+        return food;
+    }
 
     public String getFoodName(){
         return name;
     }
 
-    public void UpdateAmount(int a){
-        foodAmount.setText("x" + a);
+    public void updateOrder(int amount, double price){
+        foodAmount.setText("x" + amount);
+        foodPrice.setText("$" + String.format("%.2f", price));
         
         repaint();
         revalidate();
-    }
-
-    public void showOrder(){
-        setVisible(true);
     }
 }

@@ -1,15 +1,11 @@
 import foods.*;
 import java.awt.*;
+import java.awt.event.*;
 import javax.swing.*;
 
-public class Display extends JFrame{
+public class Display extends JFrame implements ActionListener{
     MenuDisplay menuDisplay = new MenuDisplay(this);
-    // EntreesScreen entreesScreen = new EntreesScreen(this);
-    // MainsScreen mainsScreen = new MainsScreen(this);
-    // DessertsScreen dessertsScreen = new DessertsScreen(this);
-    // DrinksScreen drinksScreen = new DrinksScreen(this);
-    // FoodItem[] listOrder = new FoodItem[10];
-    // FoodItem[] foodItems = Main.getFoodItems();
+
     Mains[] foodMains = Main.getMains();
     Entrees[] foodEntrees = Main.getEntrees();
     Desserts[] foodDesserts = Main.getDesserts();
@@ -20,6 +16,10 @@ public class Display extends JFrame{
     FoodDisplay dessertsDisplay = new FoodDisplay(this, "Desserts", foodDesserts);
     FoodDisplay drinksDisplay = new FoodDisplay(this, "Drinks", foodDrinks);
 
+    //User can order again after checking out
+    JPanel orderAgainPanel = new JPanel(new GridLayout(0, 1));
+    JButton reorder = new JButton("Order Again?");
+    JLabel message = new JLabel("THANK YOU FOR ORDERING FROM US!");
 
     public final int MENU = 0;
     public final int ENTREES = 1;
@@ -30,33 +30,25 @@ public class Display extends JFrame{
     GridBagConstraints gbc = new GridBagConstraints();
     //Left Screen;
     JPanel leftScreen = new JPanel(new GridBagLayout());
-    
-    //change this title to RECEIPT when user confirm order
     JLabel orderTitle = new JLabel("YOUR ORDER");
     //Orders made by user is add in this panel:
     JPanel foodItemsPanel = new JPanel(new GridLayout(0, 1, 0, 10));
-    //text all caps
+    //Receipt
+    JPanel receiptPanel = new JPanel(new GridLayout(0, 1, 0, 10));
     JLabel subtotal = new JLabel("SUBTOTAL: ");
     JLabel tax = new JLabel("TAX: ");
     JLabel total = new JLabel("TOTAL: ");
-    JLabel message = new JLabel("THANK YOU FOR ORDERING FROM US!");
-
-
-    // JLabel[] amountItems = new JLabel[foodItems.length];
-
-    //save each food inside orders array
-    Orders[] orders = new Orders[Main.getfoodTotalAmount()];
 
     //Right Screen;
     JPanel foodTruckPanel = new JPanel(new GridBagLayout());
-    GameImage truckImage = new GameImage("foodtruck.png", 3000/4, 1300/4);
+    GameImage truckImage = new GameImage("foodtruck.png", 0.20);
 
 
     public Display(){
         setLayout(new BorderLayout());
         add(leftScreen, BorderLayout.WEST);
 
-        orderTitle.setFont(new Font("Monospaced", Font.BOLD, 30));
+        orderTitle.setFont(new Font("Monospaced", Font.BOLD, 50));
         gbc.gridy = 0;
         leftScreen.add(orderTitle, gbc);
 
@@ -64,62 +56,21 @@ public class Display extends JFrame{
         gbc.gridy = 1;
         gbc.anchor = GridBagConstraints.LINE_START;
         leftScreen.add(foodItemsPanel, gbc);
-        for(int i = 0; i < foodMains.length; i++){
-            Orders order = new Orders(foodMains[i]);
-            orders[i] = order;
-            foodItemsPanel.add(order);
-        }
-        for(int i = 0; i < foodEntrees.length; i++){
-            Orders order = new Orders(foodEntrees[i]);
-            orders[i + foodMains.length] = order;
-            foodItemsPanel.add(order);
-        }
-        for(int i = 0; i < foodDesserts.length; i++){
-            Orders order = new Orders(foodDesserts[i]);
-            orders[i + foodMains.length + foodEntrees.length] = order;
-            foodItemsPanel.add(order);
-        }
-        for(int i = 0; i < foodDrinks.length; i++){
-            Orders order = new Orders(foodDrinks[i]);
-            orders[i + foodMains.length + foodEntrees.length + foodDesserts.length] = order;
-            foodItemsPanel.add(order);
-        }
-        // for(Mains mains: foodMains){
-        //     Orders order = new Orders(mains);
-        //     foodItemsPanel.add(order);
-        // }
-        // for(Entrees entrees: foodEntrees){
-        //     Orders order = new Orders(entrees);
-        //     foodItemsPanel.add(order);
-        // }
-        // for(Desserts desserts: foodDesserts){
-        //     Orders order = new Orders(desserts);
-        //     foodItemsPanel.add(order);
-        // }
-        // for(Drinks drinks: foodDrinks){
-        //     Orders order = new Orders(drinks);
-        //     foodItemsPanel.add(order);
-        // }
 
         //Receipt's elements
-        //Will be visable when user checksout
-        subtotal.setVisible(false);
-        tax.setVisible(false);
-        total.setVisible(false);
-        message.setVisible(false);
-
+        //Will be Visible when user checksout
         gbc.gridy = 2;
-        leftScreen.add(subtotal, gbc);
+        leftScreen.add(receiptPanel, gbc);
+        receiptPanel.setVisible(false);
 
-        gbc.gridy = 3;
-        leftScreen.add(tax, gbc);
+        Font font = new Font("Monospaced", Font.PLAIN, 24);
+        subtotal.setFont(font);
+        tax.setFont(font);
+        total.setFont(new Font("Monospaced", Font.BOLD, 24));
 
-        total.setFont(new Font("Monospaced", Font.BOLD, 20));
-        gbc.gridy = 4;
-        leftScreen.add(total, gbc);
-
-        gbc.gridy = 5;
-        leftScreen.add(message, gbc);
+        receiptPanel.add(subtotal);
+        receiptPanel.add(tax);
+        receiptPanel.add(total);
 
     //foodTruck
         add(foodTruckPanel, BorderLayout.EAST);
@@ -128,15 +79,18 @@ public class Display extends JFrame{
         foodTruckPanel.add(truckImage, gbc);
 
         gbc.gridy = 1;
-        changeScreen(MENU);
+        changeDisplay(MENU);
         foodTruckPanel.add(menuDisplay, gbc);
         foodTruckPanel.add(entreesDisplay, gbc);
         foodTruckPanel.add(mainsDisplay, gbc);
         foodTruckPanel.add(dessertsDisplay, gbc);
         foodTruckPanel.add(drinksDisplay, gbc);
 
-        repaint();
-        revalidate();
+        reorder.addActionListener(this);
+        orderAgainPanel.add(reorder);
+        message.setFont(new Font("Monospaced", Font.BOLD, 24));
+        orderAgainPanel.add(message);
+        foodTruckPanel.add(orderAgainPanel, gbc);
 
 
         setBounds(0, 0, 1000, 800);
@@ -144,66 +98,26 @@ public class Display extends JFrame{
         setDefaultCloseOperation(EXIT_ON_CLOSE);
     }
 
-    public Orders[] getFoodOrders(){
-        return orders;
+    public void addOrder(Orders order){
+        foodItemsPanel.add(order);
+        //update the screen
+        repaint();
+        revalidate();
     }
 
-    public void updateOrder(String name){
-        // JPanel orderPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 0));
-        // foodItemsPanel.add(orderPanel);
-
-        // JLabel foodName = new JLabel();
-        // JLabel amount = new JLabel();
-        // JLabel price = new JLabel();
-
-        // for(int i = 0; i < listOrder.length; i++){
-        //     FoodItem food = foodItems[i];
-        //     if(food.getFoodName().equals(name)){
-        //         System.out.println("Ordered: " + name);
-        //         //check if amount is zero
-        //         if(food.getAmount() == 1){
-        //             foodName.setText(name);
-        //             amount.setText("x" + food.getAmount());
-        //             price.setText("$" + String.format("%.2f", food.getPrice()));
-        //             orderPanel.add(foodName);
-        //             orderPanel.add(amount);
-        //             orderPanel.add(price);
-        //         } else if (food.getAmount() >= 1){
-        //             amount.setText("x" + food.getAmount());
-        //         }
-
-        //         // if(food.getAmount() == 0){
-        //         //     //Add new food item to list of orders
-        //         //     orderPanel.add(new JLabel(name));
-
-        //         //     amount.setText("x" + food.getAmount());
-        //         //     // amountItems[i] = amount;
-        //         //     orderPanel.add(amount);
-        //         //     orderPanel.add(new JLabel("$" + String.format("%.2f", food.getPrice())));
-        //         //     listOrder[i] = food;
-                    
-        //         // } else {
-        //         //     // amountItems[j].setText("x" + food.getAmount());
-        //         //     amount.setText("x" + food.getAmount());
-        //         //     orderPanel.add(amount);
-        //         // }
-        //     }
-        // }
-    
-        // repaint();
-        // revalidate();
+    public void removeOrder(Orders order){
+        foodItemsPanel.remove(order);
+        repaint();
+        revalidate();
     }
 
-    // public boolean checkIfOrdered(String name){
-
-    // }
-
-    public void changeScreen(int screen){
+    public void changeDisplay(int screen){
         menuDisplay.setVisible(false);
         entreesDisplay.setVisible(false);
         mainsDisplay.setVisible(false);
         dessertsDisplay.setVisible(false);
         drinksDisplay.setVisible(false);
+        orderAgainPanel.setVisible(false);
         
         switch(screen){
             case MENU -> menuDisplay.setVisible(true);
@@ -211,15 +125,30 @@ public class Display extends JFrame{
             case MAINS -> mainsDisplay.setVisible(true);
             case DESSERTS -> dessertsDisplay.setVisible(true);
             case DRINKS -> drinksDisplay.setVisible(true);
+            default -> orderAgainPanel.setVisible(true);
         }
     }
 
-    public void showReceipt(){
+    public void orderConfirmed(){
+        //Shows Receipt
         orderTitle.setText("RECEIPT");
-        subtotal.setVisible(true);
-        tax.setVisible(true);
-        total.setVisible(true);
-        message.setVisible(true);
+        receiptPanel.setVisible(true);   
+        changeDisplay(-1);
     }
+
+    @Override
+    public void actionPerformed(ActionEvent e){
+        if(e.getSource() == reorder){
+            changeDisplay(MENU);
+            orderTitle.setText("YOUR ORDER");
+            receiptPanel.setVisible(false);
+            foodItemsPanel.removeAll();
+            entreesDisplay.clearUsersOrders();
+            mainsDisplay.clearUsersOrders();
+            dessertsDisplay.clearUsersOrders();
+            drinksDisplay.clearUsersOrders();
+        }
+    }
+    
 }
 

@@ -4,8 +4,8 @@ public class Main{
     //Creates each food object; Mains, Entrees, Desserts, Drinks
     public static final Mains[] MAINS = {
         new Mains("Pizza", 9.99),
-        // new Mains("Burger", 8.99),
-        // new Mains("Spaghetti", 12.99)
+        new Mains("Burger", 8.99),
+        new Mains("Spaghetti", 12.99)
     };
 
     public static final Entrees[] ENTREES = {
