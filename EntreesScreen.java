@@ -6,6 +6,8 @@ import javax.swing.*;
 public class EntreesScreen extends JPanel implements ActionListener{
     Display display;
 
+    JLabel title = new JLabel("ENTREES");
+
     JPanel foodsPanel = new JPanel(new GridLayout(0,3));
     JButton foodButton;
     Entrees[] entreeItems = Main.getEntrees();
@@ -24,8 +26,11 @@ public class EntreesScreen extends JPanel implements ActionListener{
         display = d;
         setLayout(new BorderLayout());
 
+        title.setFont(new Font("Monospaced", Font.BOLD, 30));
+        add(title, BorderLayout.NORTH);
+
     //Adds food options
-        for(Entrees entree: entreeItems){
+        for(FoodItem entree: entreeItems){
             foodButton = new JButton(entree.getFoodName());
             foodButton.addActionListener(this);
             foodsPanel.add(foodButton);
@@ -48,7 +53,7 @@ public class EntreesScreen extends JPanel implements ActionListener{
             if(!foodName.equals("Return to Menu")){
                 foodAmount = ((Number)numberPicker.getValue()).intValue();
 
-                for(Entrees entree: entreeItems){
+                for(FoodItem entree: entreeItems){
                     if(entree.getFoodName().equals(foodName)){
                         entree.setAmount(foodAmount);
                         display.addOrder(entree.getFoodName(), entree.getAmount(), entree.getPrice());

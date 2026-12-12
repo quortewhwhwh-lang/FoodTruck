@@ -50,7 +50,7 @@ public class MenuScreen extends JPanel implements ActionListener{
     @Override
     public void actionPerformed(ActionEvent e){
         if(e.getSource() == confrim){
-
+            display.showReceipt();
         }
 
         if(e.getSource() == entrees){

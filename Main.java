@@ -1,6 +1,7 @@
 import foods.*;
 
 public class Main{
+    //Creates each food object; Mains, Entrees, Desserts, Drinks
     public static final Mains[] MAINS = {
         new Mains("Pizza", 9.99),
         new Mains("Burger", 8.99),
@@ -34,9 +35,12 @@ public class Main{
         new Drinks("Water", 1.99)
     };
 
-    public static void main(String[] args){     
+    public static void main(String[] args){
+        //Creates the display
         new Display();
     }
+    //New idea: have Main control the when to swtich screen
+    //Call updateDisplay() here from the display class
 
     public static Drinks[] getDrinks(){
         return DRINKS;

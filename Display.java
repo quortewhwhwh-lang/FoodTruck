@@ -16,34 +16,73 @@ public class Display extends JFrame{
 
     GridBagConstraints gbc = new GridBagConstraints();
     //Left Screen;
-    JPanel receiptPanel;
-    JLabel receiptTitle = new JLabel("YOUR ORDER");
+    JPanel leftScreen = new JPanel(new GridBagLayout());
+    
+    //change this title to RECEIPT when user confirm order
+    JLabel orderTitle = new JLabel("YOUR ORDER");
+    //Orders made by user is add in this panel:
+    JPanel foodItemsPanel = new JPanel(new GridLayout(0, 1, 0, 10));
+    //text all caps
+    JPanel receiptPanel = new JPanel();
+    JLabel subtotal = new JLabel("SUBTOTAL: ");
+    JLabel tax = new JLabel("TAX: ");
+    JLabel total = new JLabel("TOTAL: ");
+    JLabel message = new JLabel("THANK YOU FOR ORDERING FROM US!");
+
+
     //Right Screen;
-    JPanel mainPanel;
+    JPanel foodTruckPanel = new JPanel(new GridBagLayout());
     GameImage truckImage = new GameImage("foodtruck.png", 3000/4, 1300/4);
 
 
     public Display(){
         setLayout(new BorderLayout());
-        receiptPanel = new JPanel(new GridLayout(0, 1));
-        add(receiptPanel, BorderLayout.WEST);
+        add(leftScreen, BorderLayout.WEST);
 
-        receiptTitle.setFont(new Font("Monospaced", Font.BOLD, 30));
-        receiptPanel.add(receiptTitle);
-    //mainPanel
-        mainPanel = new JPanel(new GridBagLayout());
-        add(mainPanel, BorderLayout.EAST);
+        orderTitle.setFont(new Font("Monospaced", Font.BOLD, 30));
+        gbc.gridy = 0;
+        leftScreen.add(orderTitle, gbc);
+
+        //Orders made by user is add in foodItemsPanel:
+        gbc.gridy = 1;
+        leftScreen.add(foodItemsPanel, gbc);
+
+        //Receipt's elements
+        //Will be visable when user checksout
+        subtotal.setVisible(false);
+        tax.setVisible(false);
+        total.setVisible(false);
+        message.setVisible(false);
+
+        gbc.gridy = 2;
+        leftScreen.add(subtotal, gbc);
+
+        gbc.gridy = 3;
+        leftScreen.add(tax, gbc);
+
+        total.setFont(new Font("Monospaced", Font.BOLD, 20));
+        gbc.gridy = 4;
+        leftScreen.add(total, gbc);
+
+        gbc.gridy = 5;
+        leftScreen.add(message, gbc);
+
+    //foodTruck
+        add(foodTruckPanel, BorderLayout.EAST);
 
         gbc.gridy = 0;
-        mainPanel.add(truckImage, gbc);
+        foodTruckPanel.add(truckImage, gbc);
 
         gbc.gridy = 1;
         changeScreen(MENU);
-        mainPanel.add(menuScreen, gbc);
-        mainPanel.add(entreesScreen, gbc);
-        mainPanel.add(mainsScreen, gbc);
-        mainPanel.add(dessertsScreen, gbc);
-        mainPanel.add(drinksScreen, gbc);
+        foodTruckPanel.add(menuScreen, gbc);
+        foodTruckPanel.add(entreesScreen, gbc);
+        foodTruckPanel.add(mainsScreen, gbc);
+        foodTruckPanel.add(dessertsScreen, gbc);
+        foodTruckPanel.add(drinksScreen, gbc);
+
+        repaint();
+        revalidate();
 
 
         setBounds(0, 0, 1000, 800);
@@ -58,7 +97,7 @@ public class Display extends JFrame{
         orderPanel.add(new JLabel("x" + amount));
         orderPanel.add(new JLabel("$" + String.format("%.2f", price)));
 
-        receiptPanel.add(orderPanel);
+        foodItemsPanel.add(orderPanel);
         repaint();
         revalidate();
     }
@@ -74,10 +113,18 @@ public class Display extends JFrame{
             case MENU -> menuScreen.setVisible(true);
             case ENTREES -> entreesScreen.setVisible(true);
             case MAINS -> mainsScreen.setVisible(true);
-            case DESSERTS -> dessertsScreen.setVisible(false);
+            case DESSERTS -> dessertsScreen.setVisible(true);
             case DRINKS -> drinksScreen.setVisible(true);
 
         }
+    }
+
+    public void showReceipt(){
+        orderTitle.setText("RECEIPT");
+        subtotal.setVisible(true);
+        tax.setVisible(true);
+        total.setVisible(true);
+        message.setVisible(true);
     }
 }
 
