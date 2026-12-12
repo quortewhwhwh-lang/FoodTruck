@@ -4,14 +4,15 @@ public class Main{
     //Creates each food object; Mains, Entrees, Desserts, Drinks
     public static final Mains[] MAINS = {
         new Mains("Pizza", 9.99),
-        new Mains("Burger", 8.99),
-        new Mains("Spaghetti", 12.99)
+        // new Mains("Burger", 8.99),
+        // new Mains("Spaghetti", 12.99)
     };
 
     public static final Entrees[] ENTREES = {
         new Entrees("Fries", 3.59),
         new Entrees("Nachos", 7.39),
-        new Entrees("McDonald's", 20.99)
+        new Entrees("McDonald's", 20.99),
+        new Entrees("Hotdog", 3.99)
     };
     
     public static final Desserts[] DESSERTS = {
@@ -35,7 +36,26 @@ public class Main{
         new Drinks("Water", 1.99)
     };
 
+    public static final int foodTotalAmount = MAINS.length + ENTREES.length + DESSERTS.length + DRINKS.length;
+
+    public static final FoodItem[] FOOD_ITEMS = new FoodItem[foodTotalAmount];
+
+    
+
     public static void main(String[] args){
+        for(int i = 0; i < MAINS.length; i++){
+            FOOD_ITEMS[i] = MAINS[i];
+        }
+        for(int i = 0; i < ENTREES.length; i++){
+            FOOD_ITEMS[MAINS.length + i] = ENTREES[i];
+        }
+        for(int i = 0; i < DESSERTS.length; i++){
+            FOOD_ITEMS[MAINS.length + ENTREES.length + i] = DESSERTS[i];
+        }
+        for(int i = 0; i < DRINKS.length; i++){
+            FOOD_ITEMS[MAINS.length + ENTREES.length + DESSERTS.length + i] = DRINKS[i];
+        }
+
         //Creates the display
         new Display();
     }
@@ -56,5 +76,13 @@ public class Main{
 
     public static Desserts[] getDesserts(){
         return DESSERTS;
+    }
+
+    public static FoodItem[] getFoodItems(){
+        return FOOD_ITEMS;
+    }
+
+    public static int getfoodTotalAmount(){
+        return foodTotalAmount;
     }
 }

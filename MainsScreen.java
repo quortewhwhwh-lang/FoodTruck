@@ -51,8 +51,8 @@ public class MainsScreen extends JPanel implements ActionListener{
 
                 for(Mains mainItem: mainItems){
                     if(mainItem.getFoodName().equals(foodName)){
-                        mainItem.setAmount(foodAmount);
-                        display.addOrder(mainItem.getFoodName(), mainItem.getAmount(), mainItem.getPrice());
+                        mainItem.changeAmount(foodAmount);
+                        display.updateOrder(mainItem.getFoodName());
                     }
                 }
             }

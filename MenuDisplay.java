@@ -2,7 +2,7 @@ import java.awt.*;
 import java.awt.event.*;
 import javax.swing.*;
 
-public class MenuScreen extends JPanel implements ActionListener{
+public class MenuDisplay extends JPanel implements ActionListener{
     Display display;
 
     JLabel menuText = new JLabel("MENU");
@@ -14,7 +14,7 @@ public class MenuScreen extends JPanel implements ActionListener{
     JPanel confrimPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         JButton confrim = new JButton("Confrim Order");
 
-    public MenuScreen(Display d) {
+    public MenuDisplay(Display d) {
         display = d;
 
         setLayout(new BorderLayout());

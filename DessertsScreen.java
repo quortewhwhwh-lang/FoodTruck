@@ -50,8 +50,8 @@ public class DessertsScreen extends JPanel implements ActionListener{
 
                 for(Desserts dessert: dessertItems){
                     if(dessert.getFoodName().equals(foodName)){
-                        dessert.setAmount(foodAmount);
-                        display.addOrder(dessert.getFoodName(), dessert.getAmount(), dessert.getPrice());
+                        dessert.changeAmount(foodAmount);
+//                        display.updateOrder(dessert.getFoodName(), dessert.getAmount(), dessert.getPrice());
                     }
                 }
             }

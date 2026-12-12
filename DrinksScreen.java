@@ -51,8 +51,8 @@ public class DrinksScreen extends JPanel implements ActionListener{
 
                 for(Drinks drink: drinkItems){
                     if(drink.getFoodName().equals(drinkName)){
-                        drink.setAmount(foodAmount);
-                        display.addOrder(drink.getFoodName(), drink.getAmount(), drink.getPrice());
+                        drink.changeAmount(foodAmount);
+//                        display.updateOrder(drink.getFoodName(), drink.getAmount(), drink.getPrice());
                     }
                 }
             }
