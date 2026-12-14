@@ -1,5 +1,3 @@
-
-
 //Parent class for Mains, Entrees, Desserts, Drinks class
 public class FoodItem{
     private final String name;
@@ -16,8 +14,12 @@ public class FoodItem{
         return name;
     }
 
-    public void setAmount(int a){
-        amount = a;
+    public void resetAmount(){
+        amount = 0;
+    }
+
+    public void changeAmount(int a){
+        amount += a;
     }
     public int getAmount(){
         return amount;

@@ -20,7 +20,7 @@ public class OrderPanel extends JPanel{
         setLayout(new BorderLayout());
 
         foodItem.setText(name + " x" + amount + "   ");
-        foodPrice.setText("$" + String.format("%.2f", price));
+        foodPrice.setText("$" + String.format("%.2f", price) + "    ");
 
         Font font = new Font("Monospaced", Font.BOLD, 24);
         foodItem.setFont(font);

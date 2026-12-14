@@ -68,7 +68,7 @@ public class Main{
     }
 
     //Handles with the orders
-    public static void updateOrders(String foodName, int foodAmount){
+    public static void updateOrders(String foodName, int foodAmount, boolean isRemoveOrder){
         FoodItem newOrder = FOOD_ITEMS[0];
         for(FoodItem food: FOOD_ITEMS){
             if(food.getName().equals(foodName)){
@@ -82,19 +82,20 @@ public class Main{
                 FoodItem userOrder = UsersOrders[i];
                 //Order already added
                 if(userOrder.getName().equals(foodName)){
-                    if(foodAmount == 0){
+                    if(isRemoveOrder){
                         //Removes order
+                        userOrder.resetAmount();
                         UsersOrders[i] = null;
                     } else {
                         //Changes to new food amount
-                        userOrder.setAmount(foodAmount);
+                        userOrder.changeAmount(foodAmount);
                     }
                     break;
                 }
             } else {
                 //New order to be added
-                if(foodAmount != 0){
-                    newOrder.setAmount(foodAmount);
+                if(!isRemoveOrder){
+                    newOrder.changeAmount(foodAmount);
                     UsersOrders[i] = newOrder;
                     break;
                 }
@@ -105,11 +106,17 @@ public class Main{
     }
 
     public static void clearOrder(){
+        for(FoodItem order: FOOD_ITEMS){
+            if(order != null){
+                order.resetAmount();
+            }
+        }
         Arrays.fill(UsersOrders, null);
+        display.updateOrders(UsersOrders);
+        display.resetState();
     }
 
     public static void checkout(){
-        System.out.println("Checkout!");
         double subtotal = 0;
         for(FoodItem order: UsersOrders){
             if(order != null){

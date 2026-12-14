@@ -10,11 +10,11 @@ public class Display extends JFrame implements ActionListener{
     Drinks[] foodDrinks = Main.DRINKS;
 
     //5 different panel that are toggleable 
-    MenuPanel menuDisplay = new MenuPanel(this);
-    FoodPanel entreesDisplay = new FoodPanel(this, "Entrees", foodEntrees);
-    FoodPanel mainsDisplay = new FoodPanel(this, "Mains", foodMains);
-    FoodPanel dessertsDisplay = new FoodPanel(this, "Desserts", foodDesserts);
-    FoodPanel drinksDisplay = new FoodPanel(this, "Drinks", foodDrinks);
+    MenuPanel menuPanel = new MenuPanel(this);
+    FoodPanel entreesPanel = new FoodPanel(this, "Entrees", foodEntrees);
+    FoodPanel mainsPanel = new FoodPanel(this, "Mains", foodMains);
+    FoodPanel dessertsPanel = new FoodPanel(this, "Desserts", foodDesserts);
+    FoodPanel drinksPanel = new FoodPanel(this, "Drinks", foodDrinks);
 
     //Panel for "game" loop
     //User can order again after checking out
@@ -48,12 +48,15 @@ public class Display extends JFrame implements ActionListener{
     JLabel totalNum = new JLabel();
     //Right Screen:
     JPanel foodTruckPanel = new JPanel(new GridBagLayout());
-    GameImage truckImage = new GameImage("foodtruck.png", 0.20);
+    GameImage truckImage = new GameImage("foodtruck.png", 0.30);
 
 
     public Display(){
         setLayout(new BorderLayout());
-        add(leftScreen, BorderLayout.WEST);
+        //Makes the Orders/Receipt scrollable
+        JScrollPane scrollPane = new JScrollPane(leftScreen);
+        scrollPane.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+        add(scrollPane, BorderLayout.WEST);
     //Orders and Receipt    
         orderTitle.setFont(new Font("Monospaced", Font.BOLD, 50));
         gbc.gridy = 0;
@@ -99,16 +102,18 @@ public class Display extends JFrame implements ActionListener{
 
         gbc.gridy = 1;
         changePanel(MENU);
-        foodTruckPanel.add(menuDisplay, gbc);
-        foodTruckPanel.add(entreesDisplay, gbc);
-        foodTruckPanel.add(mainsDisplay, gbc);
-        foodTruckPanel.add(dessertsDisplay, gbc);
-        foodTruckPanel.add(drinksDisplay, gbc);
+        foodTruckPanel.add(menuPanel, gbc);
+        foodTruckPanel.add(entreesPanel, gbc);
+        foodTruckPanel.add(mainsPanel, gbc);
+        foodTruckPanel.add(dessertsPanel, gbc);
+        foodTruckPanel.add(drinksPanel, gbc);
 
         //order again panel
         foodTruckPanel.add(orderAgainPanel, gbc);
         reorder.addActionListener(this);
         quit.addActionListener(this);
+        reorder.setFont(font);
+        quit.setFont(font);
 
         gbc = new GridBagConstraints(); //Resets Constraints
         gbc.gridy = 0;
@@ -117,14 +122,15 @@ public class Display extends JFrame implements ActionListener{
         gbc.gridx = 1;
         orderAgainPanel.add(quit, gbc);
 
-        message.setFont(new Font("Monospaced", Font.BOLD, 24));
+        message.setFont(new Font("Monospaced", Font.BOLD, 36));
         gbc.gridy = 1;
         gbc.gridx = 0;
         gbc.gridwidth = 2;
         orderAgainPanel.add(message, gbc);
         
 
-        setBounds(0, 0, 1000, 800);
+        setBounds(0, 0, 1920, 1080);
+        setExtendedState(JFrame.MAXIMIZED_BOTH);
         setVisible(true);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
     }
@@ -141,25 +147,32 @@ public class Display extends JFrame implements ActionListener{
     }
 
     public void changePanel(int screen){
-        menuDisplay.setVisible(false);
-        entreesDisplay.setVisible(false);
-        mainsDisplay.setVisible(false);
-        dessertsDisplay.setVisible(false);
-        drinksDisplay.setVisible(false);
+        menuPanel.setVisible(false);
+        entreesPanel.setVisible(false);
+        mainsPanel.setVisible(false);
+        dessertsPanel.setVisible(false);
+        drinksPanel.setVisible(false);
         orderAgainPanel.setVisible(false);
         
         switch(screen){
-            case MENU -> menuDisplay.setVisible(true);
-            case ENTREES -> entreesDisplay.setVisible(true);
-            case MAINS -> mainsDisplay.setVisible(true);
-            case DESSERTS -> dessertsDisplay.setVisible(true);
-            case DRINKS -> drinksDisplay.setVisible(true);
+            case MENU -> menuPanel.setVisible(true);
+            case ENTREES -> entreesPanel.setVisible(true);
+            case MAINS -> mainsPanel.setVisible(true);
+            case DESSERTS -> dessertsPanel.setVisible(true);
+            case DRINKS -> drinksPanel.setVisible(true);
             case ORDER_AGAIN -> orderAgainPanel.setVisible(true);
         }
     }
 
     public void popUp(){
         JOptionPane.showMessageDialog(this, "Please order the food before you confirm...");
+    }
+
+    public void resetState(){
+        entreesPanel.resetState();
+        mainsPanel.resetState();
+        dessertsPanel.resetState();
+        drinksPanel.resetState();
     }
 
     public void printReceipt(double subtotal, int taxPercentage, double tax, double total){
