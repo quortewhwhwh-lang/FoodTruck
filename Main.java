@@ -1,18 +1,24 @@
-import foods.*;
+import java.util.Arrays;
 
 public class Main{
-    //Creates each food object; Mains, Entrees, Desserts, Drinks
+    static Display display;
+    //Creates each food object and sets their default values
+    //Food objects seperated by Mains, Entrees, Desserts, Drinks
     public static final Mains[] MAINS = {
-        new Mains("Pizza", 9.99),
-        new Mains("Burger", 8.99),
-        new Mains("Spaghetti", 12.99)
+        new Mains("Pizza", 27.99),
+        new Mains("Hamburger", 17.99),
+        new Mains("Spaghetti", 18.99),
+        new Mains("Beef Stew", 24.99),
+        new Mains("Pasta", 14.99)
     };
 
     public static final Entrees[] ENTREES = {
         new Entrees("Fries", 3.59),
         new Entrees("Nachos", 7.39),
-        new Entrees("McDonald's", 20.99),
-        new Entrees("Hotdog", 3.99)
+        new Entrees("Hotdog", 3.99),
+        new Entrees("Dumplings", 3.49),
+        new Entrees("Fresh Salads", 7.29),
+        new Entrees("Guacamole", 9.99)
     };
     
     public static final Desserts[] DESSERTS = {
@@ -22,7 +28,8 @@ public class Main{
         new Desserts("Apple pie", 6.99),
         new Desserts("Cookies", 2.99),
         new Desserts("Brownies", 4.25),
-        new Desserts("Waffles", 8.99)
+        new Desserts("Waffles", 8.99),
+        new Desserts("Mango Sticky Rice", 9.99)
     };
 
     public static final Drinks[] DRINKS = {
@@ -36,13 +43,13 @@ public class Main{
         new Drinks("Water", 1.99)
     };
 
-    public static final int foodTotalAmount = MAINS.length + ENTREES.length + DESSERTS.length + DRINKS.length;
-
-    public static final FoodItem[] FOOD_ITEMS = new FoodItem[foodTotalAmount];
-
-    
+    public static final int TOTAL_FOOD_AMOUNT = MAINS.length + ENTREES.length + DESSERTS.length + DRINKS.length;
+    public static final FoodItem[] FOOD_ITEMS = new FoodItem[TOTAL_FOOD_AMOUNT];
+    public static FoodItem[] UsersOrders = new FoodItem[TOTAL_FOOD_AMOUNT];
+    private static final int TAX_PERCENTAGE = 5;
 
     public static void main(String[] args){
+        //Puts every food options into one Array
         for(int i = 0; i < MAINS.length; i++){
             FOOD_ITEMS[i] = MAINS[i];
         }
@@ -57,32 +64,66 @@ public class Main{
         }
 
         //Creates the display
-        new Display();
-    }
-    //New idea: have Main control the when to swtich screen
-    //Call updateDisplay() here from the display class
-
-    public static Drinks[] getDrinks(){
-        return DRINKS;
+        display = new Display();
     }
 
-    public static Mains[] getMains(){
-        return MAINS;
+    //Handles with the orders
+    public static void updateOrders(String foodName, int foodAmount){
+        FoodItem newOrder = FOOD_ITEMS[0];
+        for(FoodItem food: FOOD_ITEMS){
+            if(food.getName().equals(foodName)){
+                newOrder = food;
+            }
+        }
+
+        for(int i = 0; i < UsersOrders.length; i++){
+            //Checks if the order is already on display
+            if(UsersOrders[i] != null){
+                FoodItem userOrder = UsersOrders[i];
+                //Order already added
+                if(userOrder.getName().equals(foodName)){
+                    if(foodAmount == 0){
+                        //Removes order
+                        UsersOrders[i] = null;
+                    } else {
+                        //Changes to new food amount
+                        userOrder.setAmount(foodAmount);
+                    }
+                    break;
+                }
+            } else {
+                //New order to be added
+                if(foodAmount != 0){
+                    newOrder.setAmount(foodAmount);
+                    UsersOrders[i] = newOrder;
+                    break;
+                }
+            }
+        }
+
+        display.updateOrders(UsersOrders);
     }
 
-    public static Entrees[] getEntrees(){
-        return ENTREES;
+    public static void clearOrder(){
+        Arrays.fill(UsersOrders, null);
     }
 
-    public static Desserts[] getDesserts(){
-        return DESSERTS;
-    }
+    public static void checkout(){
+        System.out.println("Checkout!");
+        double subtotal = 0;
+        for(FoodItem order: UsersOrders){
+            if(order != null){
+                subtotal += order.getTotalPrice();
+            }
+        }
 
-    public static FoodItem[] getFoodItems(){
-        return FOOD_ITEMS;
-    }
-
-    public static int getfoodTotalAmount(){
-        return foodTotalAmount;
+        if(subtotal == 0){
+            //No orders were made
+            display.popUp();
+        } else {    
+            double tax = (TAX_PERCENTAGE/100.0) * subtotal;
+            double total = subtotal + tax;
+            display.printReceipt(subtotal, TAX_PERCENTAGE, tax, total);
+        }
     }
 }

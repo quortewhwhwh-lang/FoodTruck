@@ -2,7 +2,7 @@ import java.awt.*;
 import java.awt.event.*;
 import javax.swing.*;
 
-public class MenuDisplay extends JPanel implements ActionListener{
+public class MenuPanel extends JPanel implements ActionListener{
     Display display;
 
     JLabel menuText = new JLabel("MENU");
@@ -14,7 +14,7 @@ public class MenuDisplay extends JPanel implements ActionListener{
     JPanel confrimPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         JButton confrim = new JButton("Confrim Order");
 
-    public MenuDisplay(Display d) {
+    public MenuPanel(Display d) {
         display = d;
 
         setLayout(new BorderLayout());
@@ -50,20 +50,20 @@ public class MenuDisplay extends JPanel implements ActionListener{
     @Override
     public void actionPerformed(ActionEvent e){
         if(e.getSource() == confrim){
-            display.orderConfirmed();
+            Main.checkout();
         }
 
         if(e.getSource() == entrees){
-            display.changeDisplay(display.ENTREES);
+            display.changePanel(display.ENTREES);
         }
         else if(e.getSource() == mains){
-            display.changeDisplay(display.MAINS);
+            display.changePanel(display.MAINS);
         }
         else if(e.getSource() == desserts){
-            display.changeDisplay(display.DESSERTS);
+            display.changePanel(display.DESSERTS);
         }
         else if(e.getSource() == drinks){
-            display.changeDisplay(display.DRINKS);
+            display.changePanel(display.DRINKS);
         }
     }
 }

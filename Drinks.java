@@ -1,4 +1,4 @@
-package foods;
+
 public class Drinks extends FoodItem{
 
     //Add drink sizes (small, medium, large)

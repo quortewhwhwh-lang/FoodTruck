@@ -1,4 +1,4 @@
-package foods;
+
 public class Desserts extends FoodItem{
 
     //Add toppings or sauce
