@@ -2,7 +2,6 @@
 public class FoodItem{
     private final String name;
     private final double price;
-    private double totalPrice;
     private int amount;
 
     public FoodItem(String n, double p){
@@ -17,7 +16,6 @@ public class FoodItem{
     public void resetAmount(){
         amount = 0;
     }
-
     public void changeAmount(int a){
         amount += a;
     }
@@ -26,7 +24,6 @@ public class FoodItem{
     }
 
     public double getTotalPrice(){
-        totalPrice = price * amount;
-        return totalPrice;
+        return price * amount;
     }
 }

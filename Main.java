@@ -45,7 +45,7 @@ public class Main{
 
     public static final int TOTAL_FOOD_AMOUNT = MAINS.length + ENTREES.length + DESSERTS.length + DRINKS.length;
     public static final FoodItem[] FOOD_ITEMS = new FoodItem[TOTAL_FOOD_AMOUNT];
-    public static FoodItem[] UsersOrders = new FoodItem[TOTAL_FOOD_AMOUNT];
+    public static FoodItem[] usersOrders = new FoodItem[TOTAL_FOOD_AMOUNT];
     private static final int TAX_PERCENTAGE = 13;
 
     private static boolean orderedEntireMenu = false;
@@ -79,16 +79,16 @@ public class Main{
             }
         }
 
-        for(int i = 0; i < UsersOrders.length; i++){
+        for(int i = 0; i < usersOrders.length; i++){
             //Checks if the order is already on display
-            if(UsersOrders[i] != null){
-                FoodItem userOrder = UsersOrders[i];
+            if(usersOrders[i] != null){
+                FoodItem userOrder = usersOrders[i];
                 //Order already added
                 if(userOrder.getName().equals(foodName)){
                     if(isRemoveOrder){
                         //Removes order
                         userOrder.resetAmount();
-                        UsersOrders[i] = null;
+                        usersOrders[i] = null;
                     } else {
                         //Changes to new food amount
                         userOrder.changeAmount(foodAmount);
@@ -99,13 +99,13 @@ public class Main{
                 //New order to be added
                 if(!isRemoveOrder){
                     newOrder.changeAmount(foodAmount);
-                    UsersOrders[i] = newOrder;
+                    usersOrders[i] = newOrder;
                     break;
                 }
             }
         }
 
-        display.updateOrders(UsersOrders);
+        display.updateOrders(usersOrders);
     }
 
     public static void clearOrder(){
@@ -114,8 +114,8 @@ public class Main{
                 order.resetAmount();
             }
         }
-        Arrays.fill(UsersOrders, null);
-        display.updateOrders(UsersOrders);
+        Arrays.fill(usersOrders, null);
+        display.updateOrders(usersOrders);
         display.resetState();
     }
 
@@ -124,7 +124,7 @@ public class Main{
         totalNumOfFoods = 0;
 
         int counter = 0;
-        for(FoodItem order: UsersOrders){
+        for(FoodItem order: usersOrders){
             if(order != null){
                 subtotal += order.getTotalPrice();
                 totalNumOfFoods += order.getAmount();

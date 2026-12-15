@@ -49,10 +49,6 @@ public class Display extends JFrame implements ActionListener{
     JLabel speechText = new JLabel();
     JPanel foodTruckPanel = new JPanel(new GridBagLayout());
     GameImage truckImage = new GameImage("foodtruck.png", 0.30);
-    GameImage speechImage = new GameImage("speech.png", 0.30);
-    private final int TRUCK = 0;
-    private final int SPEECH = 1;
-    
 
 
     public Display(){
@@ -106,9 +102,7 @@ public class Display extends JFrame implements ActionListener{
         foodTruckPanel.add(speechText, gbc);
 
         gbc.gridy = 1;
-        changeImage(SPEECH);
         foodTruckPanel.add(truckImage, gbc);
-        foodTruckPanel.add(speechImage, gbc);
 
         gbc.gridy = 2;
         changePanel(MENU);
@@ -153,27 +147,27 @@ public class Display extends JFrame implements ActionListener{
             }
             case ENTREES -> {
                 entreesPanel.setVisible(true);
-                speechBubble("<html>Order by selecting an amount and a food item!<br>Remove an order via the remove checkbox and then click on the food you want to remove.</html>");
-            }
+                foodPanelSpeech();
+                }
             case MAINS -> {
                 mainsPanel.setVisible(true);
-                speechBubble("<html>Order by selecting an amount and a food item!<br>Remove an order via the remove checkbox and then click on the food you want to remove.</html>");
-            }
+                foodPanelSpeech();
+                }
             case DESSERTS -> {
                 dessertsPanel.setVisible(true);
-                speechBubble("<html>Order by selecting an amount and a food item!<br>Remove an order via the remove checkbox and then click on the food you want to remove.</html>");
-            }
+                foodPanelSpeech();
+                }
             case DRINKS -> {
                 drinksPanel.setVisible(true);
-                speechBubble("<html>Order by selecting an amount and a food item!<br>Remove an order via the remove checkbox and then click on the food you want to remove.</html>");
-            }
+                foodPanelSpeech();
+                }
             case ORDER_AGAIN -> {
                 orderAgainPanel.setVisible(true);
                 if(Main.getOrderedEntireMenu()){
-                    speechBubble("Wow, you ordered our entire menu! Good thing, we never run out of STOCKS. Heh get it?");
+                    speechBubble("Wow, you ordered our entire menu!<br>Good thing, we never run out of STOCKS. Heh get it?");
                 }
                 else if (Main.getTotalNumOfFoods() >= 1000){
-                    speechBubble("Woah, that was a lot. Was that an order for CashOh perchance?");
+                    speechBubble("Woah, that was a lot. Was that an order for CaseOh perchance?");
                 }
                 else {
                     speechBubble("Thank you for ordering from us!");
@@ -182,23 +176,15 @@ public class Display extends JFrame implements ActionListener{
         }
     }
 
-    public void changeImage(int image){
-        truckImage.setVisible(false);
-        speechImage.setVisible(false);
-
-        switch(image){
-            case TRUCK -> truckImage.setVisible(true);
-            case SPEECH -> speechImage.setVisible(true);
-        }
+    public void foodPanelSpeech(){
+        speechBubble("<html>Order by selecting an amount and a food item!<br>Remove an order via the remove checkbox.<br>Then click on the food you want to remove.</html>");
     }
 
     public void speechBubble(String message){
-        changeImage(SPEECH);
         speechText.setText(message);
     }
 
     public void speechBubble(){
-        changeImage(TRUCK);
         speechText.setText("");
     }
 

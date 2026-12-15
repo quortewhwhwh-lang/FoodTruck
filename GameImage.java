@@ -13,7 +13,8 @@ class GameImage extends JPanel{
         SCALE = s;
 
         orginalImage = new ImageIcon(getClass().getResource(NAME));
-        resizedImage = new JLabel(new ImageIcon(orginalImage.getImage().getScaledInstance((int)(orginalImage.getIconWidth() * SCALE), (int)(orginalImage.getIconHeight() * SCALE), Image.SCALE_SMOOTH)));
+        resizedImage = new JLabel(new ImageIcon(orginalImage.getImage().getScaledInstance(
+                (int)(orginalImage.getIconWidth() * SCALE), (int)(orginalImage.getIconHeight() * SCALE), Image.SCALE_SMOOTH)));
         setVisible(true);
         add(resizedImage);
     }
