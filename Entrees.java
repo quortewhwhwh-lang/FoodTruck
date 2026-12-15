@@ -1,4 +1,3 @@
-
 public class Entrees extends FoodItem{
 
     public Entrees(String name, double price){
