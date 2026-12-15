@@ -164,7 +164,7 @@ public class Display extends JFrame implements ActionListener{
             case ORDER_AGAIN -> {
                 orderAgainPanel.setVisible(true);
                 if(Main.getOrderedEntireMenu()){
-                    speechBubble("Wow, you ordered our entire menu!<br>Good thing, we never run out of STOCKS. Heh get it?");
+                    speechBubble("<html>Wow, you ordered our entire menu!<br>Good thing, we never run out of STOCKS. Heh get it?<html>");
                 }
                 else if (Main.getTotalNumOfFoods() >= 1000){
                     speechBubble("Woah, that was a lot. Was that an order for CaseOh perchance?");
