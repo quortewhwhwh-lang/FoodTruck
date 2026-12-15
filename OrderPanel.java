@@ -3,10 +3,10 @@ import javax.swing.*;
 
 //Displays each food order
 public class OrderPanel extends JPanel{
-    private FoodItem food;
-    private String name;
-    private int amount;
-    private double price;
+    private final FoodItem food;
+    private final String name;
+    private final int amount;
+    private final double price;
 
     public JLabel foodItem = new JLabel();
     public JLabel foodPrice = new JLabel();

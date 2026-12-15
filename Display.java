@@ -20,8 +20,7 @@ public class Display extends JFrame implements ActionListener{
     //User can order again after checking out
     JPanel orderAgainPanel = new JPanel(new GridBagLayout());
     JButton reorder = new JButton("Order Again?");
-    JButton quit = new JButton("Leave and enjoy your meal");
-    JLabel message = new JLabel("THANK YOU FOR ORDERING FROM US!");
+    JButton quit = new JButton("Leave and enjoy your meal!");
 
     public final int MENU = 0;
     public final int ENTREES = 1;
@@ -47,8 +46,13 @@ public class Display extends JFrame implements ActionListener{
     JLabel taxNum = new JLabel();
     JLabel totalNum = new JLabel();
     //Right Screen:
+    JLabel speechText = new JLabel();
     JPanel foodTruckPanel = new JPanel(new GridBagLayout());
     GameImage truckImage = new GameImage("foodtruck.png", 0.30);
+    GameImage speechImage = new GameImage("speech.png", 0.30);
+    private final int TRUCK = 0;
+    private final int SPEECH = 1;
+    
 
 
     public Display(){
@@ -95,12 +99,18 @@ public class Display extends JFrame implements ActionListener{
         receiptPanel.add(wrapper3);
 
     //Food Truck
-        add(foodTruckPanel, BorderLayout.EAST);
+        add(foodTruckPanel, BorderLayout.EAST); 
         gbc = new GridBagConstraints(); //Resets Constraints
         gbc.gridy = 0;
-        foodTruckPanel.add(truckImage, gbc);
+        speechText.setFont(font);
+        foodTruckPanel.add(speechText, gbc);
 
         gbc.gridy = 1;
+        changeImage(SPEECH);
+        foodTruckPanel.add(truckImage, gbc);
+        foodTruckPanel.add(speechImage, gbc);
+
+        gbc.gridy = 2;
         changePanel(MENU);
         foodTruckPanel.add(menuPanel, gbc);
         foodTruckPanel.add(entreesPanel, gbc);
@@ -116,34 +126,16 @@ public class Display extends JFrame implements ActionListener{
         quit.setFont(font);
 
         gbc = new GridBagConstraints(); //Resets Constraints
-        gbc.gridy = 0;
         gbc.gridx = 0;
         orderAgainPanel.add(reorder, gbc);
         gbc.gridx = 1;
         orderAgainPanel.add(quit, gbc);
-
-        message.setFont(new Font("Monospaced", Font.BOLD, 36));
-        gbc.gridy = 1;
-        gbc.gridx = 0;
-        gbc.gridwidth = 2;
-        orderAgainPanel.add(message, gbc);
         
 
         setBounds(0, 0, 1920, 1080);
         setExtendedState(JFrame.MAXIMIZED_BOTH);
         setVisible(true);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
-    }
-    
-    public void updateOrders(FoodItem[] foodItems){
-        foodItemsPanel.removeAll();
-        for(FoodItem food: foodItems){
-            if(food != null){
-                foodItemsPanel.add(new OrderPanel(food));
-            }
-        }
-        repaint();
-        revalidate();
     }
 
     public void changePanel(int screen){
@@ -155,17 +147,59 @@ public class Display extends JFrame implements ActionListener{
         orderAgainPanel.setVisible(false);
         
         switch(screen){
-            case MENU -> menuPanel.setVisible(true);
-            case ENTREES -> entreesPanel.setVisible(true);
-            case MAINS -> mainsPanel.setVisible(true);
-            case DESSERTS -> dessertsPanel.setVisible(true);
-            case DRINKS -> drinksPanel.setVisible(true);
-            case ORDER_AGAIN -> orderAgainPanel.setVisible(true);
+            case MENU -> {
+                menuPanel.setVisible(true);
+                speechBubble("Click the buttons below to explore the menu!");
+            }
+            case ENTREES -> {
+                entreesPanel.setVisible(true);
+                speechBubble("<html>Order by selecting an amount and a food item!<br>Remove an order via the remove checkbox and then click on the food you want to remove.</html>");
+            }
+            case MAINS -> {
+                mainsPanel.setVisible(true);
+                speechBubble("<html>Order by selecting an amount and a food item!<br>Remove an order via the remove checkbox and then click on the food you want to remove.</html>");
+            }
+            case DESSERTS -> {
+                dessertsPanel.setVisible(true);
+                speechBubble("<html>Order by selecting an amount and a food item!<br>Remove an order via the remove checkbox and then click on the food you want to remove.</html>");
+            }
+            case DRINKS -> {
+                drinksPanel.setVisible(true);
+                speechBubble("<html>Order by selecting an amount and a food item!<br>Remove an order via the remove checkbox and then click on the food you want to remove.</html>");
+            }
+            case ORDER_AGAIN -> {
+                orderAgainPanel.setVisible(true);
+                if(Main.getOrderedEntireMenu()){
+                    speechBubble("Wow, you ordered our entire menu! Good thing, we never run out of STOCKS. Heh get it?");
+                }
+                else if (Main.getTotalNumOfFoods() >= 1000){
+                    speechBubble("Woah, that was a lot. Was that an order for CashOh perchance?");
+                }
+                else {
+                    speechBubble("Thank you for ordering from us!");
+                }
+            }
         }
     }
 
-    public void popUp(){
-        JOptionPane.showMessageDialog(this, "Please order the food before you confirm...");
+    public void changeImage(int image){
+        truckImage.setVisible(false);
+        speechImage.setVisible(false);
+
+        switch(image){
+            case TRUCK -> truckImage.setVisible(true);
+            case SPEECH -> speechImage.setVisible(true);
+        }
+    }
+
+    public void speechBubble(String message){
+        changeImage(SPEECH);
+        speechText.setText(message);
+    }
+
+    public void speechBubble(){
+        changeImage(TRUCK);
+        speechText.setText("");
     }
 
     public void resetState(){
@@ -173,6 +207,17 @@ public class Display extends JFrame implements ActionListener{
         mainsPanel.resetState();
         dessertsPanel.resetState();
         drinksPanel.resetState();
+    }
+
+    public void updateOrders(FoodItem[] foodItems){
+        foodItemsPanel.removeAll();
+        for(FoodItem food: foodItems){
+            if(food != null){
+                foodItemsPanel.add(new OrderPanel(food));
+            }
+        }    
+        repaint();
+        revalidate();
     }
 
     public void printReceipt(double subtotal, int taxPercentage, double tax, double total){

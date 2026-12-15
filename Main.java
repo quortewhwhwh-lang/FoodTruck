@@ -46,7 +46,10 @@ public class Main{
     public static final int TOTAL_FOOD_AMOUNT = MAINS.length + ENTREES.length + DESSERTS.length + DRINKS.length;
     public static final FoodItem[] FOOD_ITEMS = new FoodItem[TOTAL_FOOD_AMOUNT];
     public static FoodItem[] UsersOrders = new FoodItem[TOTAL_FOOD_AMOUNT];
-    private static final int TAX_PERCENTAGE = 5;
+    private static final int TAX_PERCENTAGE = 13;
+
+    private static boolean orderedEntireMenu = false;
+    private static int totalNumOfFoods = 0;
 
     public static void main(String[] args){
         //Puts every food options into one Array
@@ -118,19 +121,34 @@ public class Main{
 
     public static void checkout(){
         double subtotal = 0;
+        totalNumOfFoods = 0;
+
+        int counter = 0;
         for(FoodItem order: UsersOrders){
             if(order != null){
                 subtotal += order.getTotalPrice();
+                totalNumOfFoods += order.getAmount();
+            } else {
+                counter++;
             }
         }
+        orderedEntireMenu = counter == 0;
 
         if(subtotal == 0){
             //No orders were made
-            display.popUp();
+            display.speechBubble("Hey! Please order something before you confirm.");
         } else {    
             double tax = (TAX_PERCENTAGE/100.0) * subtotal;
             double total = subtotal + tax;
             display.printReceipt(subtotal, TAX_PERCENTAGE, tax, total);
         }
+    }
+
+    public static int getTotalNumOfFoods(){
+        return totalNumOfFoods;
+    }
+
+    public static boolean getOrderedEntireMenu(){
+        return orderedEntireMenu;
     }
 }
